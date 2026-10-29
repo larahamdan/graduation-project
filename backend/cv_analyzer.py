@@ -50,6 +50,8 @@ SKILLS = [
     "Electrical Systems",
     "Control Systems",
     "AutoCAD",
+    "Microcontrollers",
+    "Embedded Systems", 
 ]
 
 
@@ -62,6 +64,7 @@ EDUCATION = [
     "Information Technology",
     "Business Administration",
 ]
+
 
 EXPERIENCE = [
     # Software Development
@@ -187,8 +190,6 @@ EXPERIENCE = [
     "Research Intern",
     "Trainee",
     "Graduate Trainee",
-
-
 ]
 
 

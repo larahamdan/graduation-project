@@ -101,6 +101,7 @@ def test_c_programming_normalization():
     assert skills == ["C"]
 
 
+
 def test_embedded_systems_recognizes_c_skill():
     cv_path = (
         Path(__file__).resolve().parent
@@ -111,6 +112,7 @@ def test_embedded_systems_recognizes_c_skill():
     analysis = analyze_cv(text)
 
     assert "C" in analysis["skills"]
+    assert "Embedded Systems" in analysis["skills"]
 
     results = recommend_careers_hybrid(
         cv_text=text,
@@ -124,5 +126,19 @@ def test_embedded_systems_recognizes_c_skill():
     )
 
     assert "C" in embedded["matching_skills"]
-    assert embedded["skill_match_percentage"] == 20.0
+    assert "Embedded Systems" in embedded["matching_skills"]
+    assert embedded["skill_match_percentage"] == 40.0
 
+
+def test_embedded_systems_skill_detection():
+    text = (
+        "Designed embedded systems using ARM "
+        "microcontrollers and Arduino boards."
+    )
+
+    analysis = analyze_cv(text)
+    detected_skills = set(analysis["skills"])
+
+    assert "Arduino" in detected_skills
+    assert "Microcontrollers" in detected_skills
+    assert "Embedded Systems" in detected_skills
