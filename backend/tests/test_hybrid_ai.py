@@ -168,3 +168,23 @@ def test_career_interests_are_not_counted_as_skills():
 
     assert "Embedded Systems" in analysis["career_interests"]
     assert "Control Systems" in analysis["career_interests"]
+
+
+def test_alternative_cv_headings():
+    text = (
+        "Technical Skills:\n"
+        "Python, SQL\n"
+        "Career Goals:\n"
+        "Machine Learning\n"
+        "Professional Experience:\n"
+        "Developed APIs using FastAPI"
+    )
+
+    analysis = analyze_cv(text)
+
+    assert "Python" in analysis["skills"]
+    assert "SQL" in analysis["skills"]
+    assert "FastAPI" in analysis["skills"]
+
+    assert "Machine Learning" not in analysis["skills"]
+    assert analysis["career_interests"] == ["Machine Learning"]

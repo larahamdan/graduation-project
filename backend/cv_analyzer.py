@@ -216,33 +216,43 @@ def analyze_cv(text: str) -> dict:
 
     interest_headings = {
         "career interests",
-        "career interests:",
         "career objectives",
-        "career objectives:",
+        "career objective",
+        "career goals",
+        "career aspirations",
+        "areas of interest",
+        "professional interests",
+        "desired career",
     }
 
     section_headings = {
         "education",
-        "education:",
+        "academic background",
+        "academic qualifications",
+        "qualifications",
         "technical skills",
-        "technical skills:",
         "skills",
-        "skills:",
+        "core skills",
+        "professional skills",
+        "programming skills",
         "experience",
-        "experience:",
         "work experience",
-        "work experience:",
+        "professional experience",
+        "employment history",
+        "internships",
         "projects",
-        "projects:",
         "academic projects",
-        "academic projects:",
+        "personal projects",
+        "certifications",
+        "languages",
+        "achievements",
     }
 
-    
+
 
     for line in lines:
         stripped = line.strip()
-        heading = stripped.lower()
+        heading = stripped.lower().rstrip(":").strip()
 
         if heading in interest_headings:
             inside_interests = True
@@ -274,13 +284,11 @@ def analyze_cv(text: str) -> dict:
         "skills": normalize_skills(detected_skills),
         "education": find_matches(cv_text, EDUCATION),
         "experience": find_matches(cv_text, EXPERIENCE),
-        "career_interests": find_matches(
-            interests_text,
-            SKILLS + EXPERIENCE
-        ),
+        "career_interests": list(dict.fromkeys(
+    find_matches(interests_text, SKILLS + EXPERIENCE)
+)),
+
     }
-
-
 
 # Different names that refer to the same skill
 
