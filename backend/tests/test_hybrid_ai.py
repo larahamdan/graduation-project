@@ -102,6 +102,7 @@ def test_c_programming_normalization():
 
 
 
+
 def test_embedded_systems_recognizes_c_skill():
     cv_path = (
         Path(__file__).resolve().parent
@@ -111,8 +112,12 @@ def test_embedded_systems_recognizes_c_skill():
     text = cv_path.read_text(encoding="utf-8")
     analysis = analyze_cv(text)
 
+    # C is detected as a technical skill
     assert "C" in analysis["skills"]
-    assert "Embedded Systems" in analysis["skills"]
+
+    # Embedded Systems is mentioned only as a career interest
+    assert "Embedded Systems" not in analysis["skills"]
+    assert "Embedded Systems" in analysis["career_interests"]
 
     results = recommend_careers_hybrid(
         cv_text=text,
@@ -126,8 +131,8 @@ def test_embedded_systems_recognizes_c_skill():
     )
 
     assert "C" in embedded["matching_skills"]
-    assert "Embedded Systems" in embedded["matching_skills"]
-    assert embedded["skill_match_percentage"] == 40.0
+    assert "Embedded Systems" not in embedded["matching_skills"]
+    assert embedded["skill_match_percentage"] == 20.0
 
 
 def test_embedded_systems_skill_detection():
@@ -142,3 +147,24 @@ def test_embedded_systems_skill_detection():
     assert "Arduino" in detected_skills
     assert "Microcontrollers" in detected_skills
     assert "Embedded Systems" in detected_skills
+
+
+
+def test_career_interests_are_not_counted_as_skills():
+    text = (
+        "TECHNICAL SKILLS\n"
+        "Python, SQL\n"
+        "CAREER INTERESTS\n"
+        "Embedded Systems, Control Systems"
+    )
+
+    analysis = analyze_cv(text)
+
+    assert "Python" in analysis["skills"]
+    assert "SQL" in analysis["skills"]
+
+    assert "Embedded Systems" not in analysis["skills"]
+    assert "Control Systems" not in analysis["skills"]
+
+    assert "Embedded Systems" in analysis["career_interests"]
+    assert "Control Systems" in analysis["career_interests"]

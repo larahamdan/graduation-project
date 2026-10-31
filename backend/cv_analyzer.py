@@ -204,25 +204,82 @@ def find_matches(text: str, keywords: list[str]) -> list[str]:
 
     return matches
 
-
-
 def analyze_cv(text: str) -> dict:
-    detected_skills = find_matches(text, SKILLS)
+    import re
 
-    # Search for alternative skill names in the CV text
+    # Separate career interests from the rest of the CV
+    lines = text.splitlines()
+
+    cv_lines = []
+    interest_lines = []
+    inside_interests = False
+
+    interest_headings = {
+        "career interests",
+        "career interests:",
+        "career objectives",
+        "career objectives:",
+    }
+
+    section_headings = {
+        "education",
+        "education:",
+        "technical skills",
+        "technical skills:",
+        "skills",
+        "skills:",
+        "experience",
+        "experience:",
+        "work experience",
+        "work experience:",
+        "projects",
+        "projects:",
+        "academic projects",
+        "academic projects:",
+    }
+
+    
+
+    for line in lines:
+        stripped = line.strip()
+        heading = stripped.lower()
+
+        if heading in interest_headings:
+            inside_interests = True
+            continue
+
+        if heading in section_headings:
+            inside_interests = False
+
+        if inside_interests:
+            interest_lines.append(line)
+        else:
+            cv_lines.append(line)
+
+    # Only use non-interest sections for skill detection
+    cv_text = "\n".join(cv_lines)
+    interests_text = "\n".join(interest_lines)
+
+    detected_skills = find_matches(cv_text, SKILLS)
+
     for standard_name, aliases in SKILL_ALIASES.items():
         for alias in aliases:
             pattern = r"(?<!\w)" + re.escape(alias) + r"(?!\w)"
 
-            if re.search(pattern, text, re.IGNORECASE):
+            if re.search(pattern, cv_text, re.IGNORECASE):
                 detected_skills.append(standard_name)
                 break
 
     return {
         "skills": normalize_skills(detected_skills),
-        "education": find_matches(text, EDUCATION),
-        "experience": find_matches(text, EXPERIENCE),
+        "education": find_matches(cv_text, EDUCATION),
+        "experience": find_matches(cv_text, EXPERIENCE),
+        "career_interests": find_matches(
+            interests_text,
+            SKILLS + EXPERIENCE
+        ),
     }
+
 
 
 # Different names that refer to the same skill
