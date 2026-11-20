@@ -36,3 +36,17 @@ def test_cv_analyses_require_authentication():
     response = client.get("/cv/analyses")
 
     assert response.status_code == 401
+
+
+def test_health_endpoint():
+    from fastapi.testclient import TestClient
+    from main import app
+
+    client = TestClient(app)
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "status": "healthy",
+        "service": "CareerPath AI Backend"
+    }

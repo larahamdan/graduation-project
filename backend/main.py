@@ -51,6 +51,13 @@ def home():
         "status": "Backend is running"
     }
 
+@app.get("/health", tags=["System"])
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "CareerPath AI Backend"
+    }
+
 
 # Create a student and save to PostgreSQL
 
