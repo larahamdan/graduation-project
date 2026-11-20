@@ -86,6 +86,30 @@ def create_student(
         "student": student.model_dump()
     }
 
+@app.get("/students/me")
+def get_my_student_profile(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    student = db.query(Student).filter(
+        Student.user_id == current_user.id
+    ).first()
+
+    if student is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Student profile not found"
+        )
+
+    return {
+        "id": student.id,
+        "name": student.name,
+        "major": student.major,
+        "skills": student.skills,
+        "target_role": student.target_role,
+        "weekly_study_hours": student.weekly_study_hours
+    }
+
 
 # Retrieve a student profile belonging to the logged-in user
 @app.get("/students/{student_id}")
