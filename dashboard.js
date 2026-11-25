@@ -6,7 +6,47 @@
    Frontend demo — AI/backend not connected
 ======================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    // Verify that the student is logged in.
+    const token = sessionStorage.getItem("careerpath_token");
+
+    if (!token) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8002/auth/me",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            sessionStorage.removeItem("careerpath_token");
+            window.location.replace("login.html");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to verify login.");
+        }
+
+        console.log("Dashboard authentication successful.");
+
+    } catch (error) {
+        console.error("Authentication check failed:", error);
+        alert(
+            "Unable to contact the backend. Please check that FastAPI is running."
+        );
+        return;
+    }
+
     // Safely read saved career information.
     function readSessionData(key) {
         try {
@@ -28,6 +68,47 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const studentDetails = readSessionData("careerPathStudent");
+
+    // Load the authenticated student's profile from FastAPI.
+    
+    // Load the authenticated student's profile from FastAPI.
+    try {
+        const token = sessionStorage.getItem("careerpath_token");
+
+        const response = await fetch(
+            "http://127.0.0.1:8002/students/me",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (response.ok) {
+            const profile = await response.json();
+
+            studentDetails.roleName = profile.target_role;
+            studentDetails.major = profile.major;
+            studentDetails.skills = profile.skills;
+
+            console.log("Student profile loaded successfully.");
+
+        } else if (response.status === 404) {
+            console.log(
+                "No student profile yet. The student can create one later."
+            );
+
+        } else {
+            console.warn(
+                "Student profile could not be loaded:",
+                response.status
+            );
+        }
+
+    } catch (error) {
+        console.error("Error loading student profile:", error);
+    }
+
 
     // Safely read and write local storage.
     function readProgress(key, totalSteps) {

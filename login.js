@@ -4,84 +4,101 @@
    Frontend demo — backend not connected
 ======================================== */
 
+/* CareerPath AI — Real Backend Login */
+
+const API_BASE_URL = "http://127.0.0.1:8002";
+
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("loginForm");
     const loginMessage = document.getElementById("loginMessage");
-
-    if (!loginForm || !loginMessage) return;
-
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
+
+    if (!loginForm || !loginMessage || !emailInput || !passwordInput) {
+        console.error("Login form elements are missing.");
+        return;
+    }
 
     function showMessage(message, type = "error") {
         loginMessage.textContent = message;
         loginMessage.className = "form-message";
         loginMessage.classList.add(type);
         loginMessage.hidden = false;
+        loginMessage.setAttribute("role", "alert");
         loginMessage.setAttribute("aria-live", "polite");
     }
 
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         loginMessage.textContent = "";
-        loginMessage.className = "form-message";
         loginMessage.hidden = true;
-
-        // Check that the expected fields exist.
-        if (!emailInput || !passwordInput) {
-            showMessage(
-                "The login fields could not be found. Please refresh the page.",
-                "error"
-            );
-            return;
-        }
 
         const email = emailInput.value.trim();
         const password = passwordInput.value;
 
-        // Validate email.
         if (!email || !emailInput.validity.valid) {
-            showMessage(
-                "Please enter a valid email address.",
-                "error"
-            );
-            emailInput.focus();
+            showMessage("Please enter a valid email address.");
             return;
         }
 
-        // Validate password.
         if (!password) {
-            showMessage(
-                "Please enter your password.",
-                "error"
-            );
-            passwordInput.focus();
+            showMessage("Please enter your password.");
             return;
         }
-
-        /*
-         * DEMO MODE:
-         * No credentials are authenticated.
-         * No user session is created.
-         * Real login requires a connected backend.
-         */
-
-        showMessage(
-            "Demo mode: your details have not been authenticated. Opening the dashboard preview...",
-            "success"
-        );
 
         const submitButton = loginForm.querySelector(
-            'button[type="submit"], input[type="submit"]'
+            'button[type="submit"]'
         );
 
-        if (submitButton) {
-            submitButton.disabled = true;
-        }
+        if (submitButton) submitButton.disabled = true;
 
-        window.setTimeout(() => {
+        try {
+            const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorMessage =
+                    typeof data.detail === "string"
+                        ? data.detail
+                        : "Login failed. Please check your credentials.";
+
+                showMessage(errorMessage);
+                return;
+            }
+
+            if (!data.access_token) {
+                showMessage("Login response did not include a token.");
+                return;
+            }
+
+            // Keep the token for this browser tab's session.
+            sessionStorage.setItem("careerpath_token", data.access_token);
+
+            showMessage(
+                "Login successful! Opening your dashboard...",
+                "success"
+            );
+
             window.location.href = "dashboard.html";
-        }, 1500);
+
+        } catch (error) {
+            console.error("Login request failed:", error);
+            showMessage(
+                "Cannot connect to the backend. Please check that FastAPI is running."
+            );
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
     });
 });

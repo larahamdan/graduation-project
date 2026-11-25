@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | CareerPath AI</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 32px;
+            background: white;
+            border: 1px solid #D9E4F2;
+            border-radius: 12px;
+        }
+
+        .profile-container h1 {
+            color: #163A70;
+            margin-bottom: 12px;
+        }
+
+        .profile-field {
+            margin: 18px 0;
+        }
+
+        .profile-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .profile-field input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D9E4F2;
+            border-radius: 8px;
+        }
+
+        .profile-button {
+            padding: 14px 24px;
+            background: #163A70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .profile-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #profileMessage {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="profile-container">
+        <h1>Complete your student profile</h1>
+        <p>Tell us about your studies and career goals.</p>
+
+        <form id="profileForm">
+
+            <div class="profile-field">
+                <label for="profileName">Full name</label>
+                <input id="profileName" type="text" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="profileMajor">University major</label>
+                <input id="profileMajor" type="text" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="profileSkills">
+                    Your skills (separated by commas)
+                </label>
+                <input id="profileSkills" type="text"
+                       placeholder="Python, SQL, HTML" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="profileRole">Target career</label>
+                <input id="profileRole" type="text" required>
+            </div>
+
+            <div class="profile-field">
+                <label for="profileHours">Weekly study hours</label>
+                <input id="profileHours" type="number"
+                       min="1" max="168" required>
+            </div>
+
+            <button class="profile-button" type="submit">
+                Save my profile
+            </button>
+
+        </form>
+
+        <p id="profileMessage" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>
