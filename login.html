@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="login.css">
 </head>
+
 <body>
     <header class="auth-header">
         <a class="brand" href="index.html">
@@ -16,7 +17,9 @@
             <span>CareerPath <strong>AI</strong></span>
         </a>
 
-        <a class="back-link" href="index.html">← Back to home</a>
+        <a class="back-link" href="index.html">
+            ← Back to home
+        </a>
     </header>
 
     <main class="login-layout">
@@ -35,7 +38,9 @@
                 <span class="highlight-icon">✦</span>
                 <div>
                     <h3>Your goals. Your skills. Your future.</h3>
-                    <p>A clearer path towards the career you want.</p>
+                    <p>
+                        A clearer path towards the career you want.
+                    </p>
                 </div>
             </div>
         </section>
@@ -43,7 +48,9 @@
         <section class="login-card">
             <div class="login-heading">
                 <h2>Welcome back</h2>
-                <p>Enter your details to sign in to your account.</p>
+                <p>
+                    Enter your details to sign in to your account.
+                </p>
             </div>
 
             <form id="loginForm">
@@ -71,7 +78,12 @@
                     >
                 </div>
 
-                <p id="loginMessage" class="form-message" role="status"></p>
+                <p
+                    id="loginMessage"
+                    class="form-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
 
                 <button class="auth-button" type="submit">
                     Sign in
@@ -82,15 +94,14 @@
                 Don't have an account?
                 <a href="register.html">Create an account</a>
             </p>
-
-            <p class="demo-notice">
-                Preview only — sign-in is not connected to the backend yet.
-            </p>
         </section>
     </main>
 
     <footer class="auth-footer">
-        <p>© 2026 CareerPath AI. Helping students plan their next step.</p>
+        <p>
+            © 2026 CareerPath AI.
+            Helping students plan their next step.
+        </p>
     </footer>
 
     <script src="login.js"></script>
