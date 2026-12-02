@@ -223,13 +223,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* FORM SUBMISSION */
 
-    careerForm.addEventListener("submit", event => {
+    
+    /* FORM SUBMISSION - REAL BACKEND INTEGRATION */
+
+    careerForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         if (isSubmitting) return;
 
         showMessage("");
 
+        // Check that a valid CV has been selected.
         const file = cvFile?.files?.[0] || selectedFile;
         const fileError = validateFile(file);
 
@@ -239,17 +243,18 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // Check the selected career.
         if (!careerRole?.value) {
             showMessage(
-                "Please select the career you're interested in.",
+                "Please select your target career.",
                 "error"
             );
-
             careerRole?.focus();
             return;
         }
 
         const role = careerRole.value;
+
         let roleName =
             careerRole.options[careerRole.selectedIndex].text.trim();
 
@@ -257,8 +262,10 @@ document.addEventListener("DOMContentLoaded", () => {
             roleName = customCareer?.value.trim() || "";
 
             if (!roleName) {
-                showMessage("Please enter your preferred career.", "error");
-                customCareer?.focus();
+                showMessage(
+                    "Please enter your preferred career.",
+                    "error"
+                );
                 return;
             }
 
@@ -267,50 +274,110 @@ document.addEventListener("DOMContentLoaded", () => {
                     "Please keep your career title under 120 characters.",
                     "error"
                 );
-
-                customCareer?.focus();
                 return;
             }
         }
 
-        // Demo only: the CV stays on the user's device.
-        // No account, server upload, or AI analysis is performed.
+        // The student must be logged in.
+        const token = sessionStorage.getItem("careerpath_token");
 
-        const studentDetails = {
-            role,
-            roleName,
-            fileName: file.name,
-            fileSize: file.size,
-            analysisStatus: "backend-not-connected"
-        };
-
-        try {
-            sessionStorage.setItem(
-                "careerPathStudent",
-                JSON.stringify(studentDetails)
-            );
-        } catch {
+        if (!token) {
             showMessage(
-                "Your browser could not save the demo details. Please try again.",
+                "Please sign in before uploading your CV.",
                 "error"
             );
+            window.location.replace("login.html");
             return;
         }
 
-        const params = new URLSearchParams({
-            role,
-            roleName,
-            fileName: file.name,
-            demo: "true"
-        });
+        // Prepare the actual CV file for FastAPI.
+        const formData = new FormData();
+        formData.append("file", file);
 
         isSubmitting = true;
 
         if (analyzeButton) {
             analyzeButton.disabled = true;
-            analyzeButton.textContent = "Opening demo results...";
+            analyzeButton.textContent = "Analyzing your CV...";
         }
 
-        window.location.href = `results.html?${params.toString()}`;
+        showMessage(
+            "Uploading your CV and analyzing its contents..."
+        );
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:8002/cv/upload",
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: formData
+                }
+            );
+
+            if (response.status === 401 ||
+                response.status === 403) {
+                sessionStorage.removeItem("careerpath_token");
+                window.location.replace("login.html");
+                return;
+            }
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                showMessage(
+                    typeof result.detail === "string"
+                        ? result.detail
+                        : "CV upload failed. Please try again.",
+                    "error"
+                );
+                return;
+            }
+
+            // The server accepted and processed the CV.
+            const studentDetails = {
+                role: role,
+                roleName: roleName,
+                fileName: file.name,
+                fileSize: file.size,
+                analysisStatus: "uploaded"
+            };
+
+            sessionStorage.setItem(
+                "careerPathStudent",
+                JSON.stringify(studentDetails)
+            );
+
+            showMessage(
+                "Your CV was uploaded and analyzed successfully!",
+                "success"
+            );
+
+           
+console.log(
+    "CV upload successful. Backend response received."
+);
+
+// Open the real AI results page after successful analysis.
+window.location.href = "results.html";
+
+        } catch (error) {
+            console.error("CV upload failed:", error);
+
+            showMessage(
+                "Cannot connect to the backend. Please check that FastAPI is running.",
+                "error"
+            );
+
+        } finally {
+            isSubmitting = false;
+
+            if (analyzeButton) {
+                analyzeButton.disabled = false;
+                analyzeButton.textContent = "Analyze my CV";
+            }
+        }
     });
 });
