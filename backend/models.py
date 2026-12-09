@@ -65,3 +65,101 @@ class CVAnalysis(Base):
         nullable=False
     )
 
+
+# ==========================================
+# CAREERPATH AI - LEARNING HUB
+# ==========================================
+
+from sqlalchemy import Boolean, UniqueConstraint
+
+
+class LessonProgress(Base):
+    __tablename__ = "lesson_progress"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    skill_name = Column(String(100), nullable=False)
+    lesson_number = Column(Integer, nullable=False)
+
+    completed = Column(
+        Boolean,
+        nullable=False,
+        default=False
+    )
+
+    completed_at = Column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "skill_name",
+            "lesson_number",
+            name="uq_user_skill_lesson"
+        ),
+    )
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    skill_name = Column(String(100), nullable=False)
+
+    checkpoint_number = Column(Integer, nullable=False)
+
+    score = Column(Integer, nullable=False)
+    total_questions = Column(Integer, nullable=False)
+
+    passed = Column(Boolean, nullable=False)
+
+    attempted_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+
+class CareerSuggestion(Base):
+    __tablename__ = "career_suggestions"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True
+    )
+
+    career_name = Column(String(150), nullable=False)
+
+    reason = Column(String(1000), nullable=True)
+
+    status = Column(
+        String(30),
+        nullable=False,
+        default="pending"
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )

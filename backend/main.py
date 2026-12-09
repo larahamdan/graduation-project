@@ -18,6 +18,9 @@ from models import Student, CVAnalysis, User
 
 from hybrid_recommender import recommend_careers_hybrid
 
+from learning_api import router as learning_router
+
+
 
 app = FastAPI(title="CareerPath AI")
 app.add_middleware(
@@ -33,6 +36,8 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(cv_router)
+app.include_router(learning_router)
+
 
 # Student information received from the frontend
 class StudentProfile(BaseModel):
