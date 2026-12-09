@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Careers | CareerPath AI</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modern-academic.css">
+
+    <style>
+        .explore-page {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 70px 24px 100px;
+        }
+
+        .explore-intro {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .explore-intro h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #17263C;
+            margin: 18px 0;
+        }
+
+        .explore-intro p {
+            color: #526277;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(270px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .career-item {
+            background: white;
+            border: 1px solid #DCE5E2;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 8px 30px rgba(23, 38, 60, .05);
+        }
+
+        .career-item h2 {
+            color: #17263C;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .career-item p {
+            color: #526277;
+            line-height: 1.65;
+            font-size: .95rem;
+        }
+
+        .career-item a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #287671;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .explore-cta {
+            margin-top: 65px;
+            padding: 45px 28px;
+            background: #17263C;
+            color: white;
+            text-align: center;
+            border-radius: 22px;
+        }
+
+        .explore-cta h2 {
+            color: white;
+        }
+
+        .explore-cta p {
+            color: #D4E0E6;
+            margin: 15px 0 25px;
+        }
+
+        .explore-cta a {
+            display: inline-block;
+            background: #368F8B;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            CareerPath<span>AI.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Log in</a>
+            <a href="register.html">Sign up</a>
+        </nav>
+    </header>
+
+    <main class="explore-page">
+        <section class="explore-intro">
+            <p>DISCOVER YOUR POSSIBILITIES</p>
+            <h1>Explore your future career.</h1>
+            <p>
+                Not sure what career suits you?
+                Discover 15 different career paths,
+                understand what professionals do,
+                and find the skills worth learning.
+                No account needed to explore.
+            </p>
+        </section>
+
+        <section class="career-grid" id="careerGrid">
+        </section>
+
+        <section class="explore-cta">
+            <h2>Ready for personalized guidance?</h2>
+            <p>
+                Upload your CV to discover career
+                recommendations based on your skills.
+                You're always free to choose your own path.
+            </p>
+
+            <a href="upload.html">
+                Get my AI recommendations →
+            </a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>CareerPath AI — Discover. Learn. Grow.</p>
+    </footer>
+
+    <script src="explore.js" defer></script>
+</body>
+</html>
+

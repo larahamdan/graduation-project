@@ -1,0 +1,607 @@
+﻿/* CareerPath AI — Modern Academic redesign */
+
+:root {
+  --ink: #17263c;
+  --ink-soft: #34465b;
+  --teal: #2e827c;
+  --cream: #f3f0e9;
+  --surface: #fffcf6;
+  --line: #dedbd2;
+}
+
+body:has(.explore-page) {
+  margin: 0;
+  background: var(--cream) !important;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Modern navigation */
+body:has(.explore-page) .navbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 100;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 6% !important;
+  background: #17263c !important;
+  box-shadow: 0 5px 24px rgba(15, 28, 46, .12);
+}
+
+body:has(.explore-page) .navbar .logo {
+  color: #fffaf0 !important;
+  font-size: 24px !important;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+body:has(.explore-page) .navbar .logo span {
+  color: #61c5bd !important;
+}
+
+body:has(.explore-page) .navbar nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin: 0 !important;
+}
+
+body:has(.explore-page) .navbar nav a {
+  color: #e8eeed !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+body:has(.explore-page) .navbar nav a:hover {
+  color: #74d2c9 !important;
+}
+
+body:has(.explore-page) .navbar nav a[href*="register"] {
+  background: #368f8b;
+  color: white !important;
+  padding: 11px 19px;
+  border-radius: 10px;
+}
+
+/* Page container */
+.explore-page {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 26px 24px 90px !important;
+}
+
+/* Compact, prominent introduction */
+.explore-page .explore-intro {
+  background: linear-gradient(130deg, #17263c, #263d50) !important;
+  border-radius: 24px;
+  padding: 55px 36px 76px !important;
+  margin: 0 !important;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(23,38,60,.12);
+}
+
+.explore-page .explore-intro h1 {
+  color: #fffaf0 !important;
+  font-size: clamp(34px, 4.5vw, 55px) !important;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin: 16px 0 !important;
+}
+
+.explore-page .explore-intro p {
+  color: #d7e3e3 !important;
+  max-width: 700px;
+  margin: 0 auto !important;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.explore-page .explore-intro > :first-child:not(h1) {
+  color: #83d0c7 !important;
+}
+
+/* Search visible below the hero and while scrolling */
+.explore-page .career-search {
+  display: block !important;
+  box-sizing: border-box;
+  position: sticky;
+  top: 82px;
+  z-index: 50;
+  width: min(620px, calc(100% - 28px)) !important;
+  min-height: 57px;
+  margin: -28px auto 34px !important;
+  padding: 14px 23px !important;
+  background: #fffdf8 !important;
+  color: #17263c !important;
+  font: inherit;
+  font-size: 16px !important;
+  border: 1px solid #d2ddd9 !important;
+  border-radius: 15px !important;
+  outline: none;
+  box-shadow: 0 12px 30px rgba(21,39,58,.16);
+}
+
+.explore-page .career-search:focus {
+  border-color: #368f8b !important;
+  box-shadow: 0 0 0 4px rgba(54,143,139,.13),
+              0 12px 30px rgba(21,39,58,.13);
+}
+
+/* Career cards */
+.explore-page .career-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  margin: 0 0 60px !important;
+}
+
+.explore-page .career-item {
+  box-sizing: border-box;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 17px !important;
+  padding: 26px !important;
+  box-shadow: 0 5px 22px rgba(23,38,60,.035);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.explore-page .career-item:hover {
+  transform: translateY(-4px);
+  border-color: #8dbdb4 !important;
+  box-shadow: 0 14px 30px rgba(23,38,60,.09);
+}
+
+.explore-page .career-item h2 {
+  color: #17263c !important;
+  font-size: 20px !important;
+  margin: 0 0 15px !important;
+  letter-spacing: -.4px;
+}
+
+.explore-page .career-item p {
+  color: #5c6b76 !important;
+  line-height: 1.7;
+  margin: 0 0 18px !important;
+}
+
+.explore-page .career-item summary {
+  cursor: pointer;
+  color: #267d75 !important;
+  font-weight: 700;
+  padding-top: 10px;
+  border-top: 1px solid #e6e3db;
+}
+
+.explore-page .career-item h3 {
+  color: #17263c;
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+
+.explore-page .career-item li {
+  color: #576775;
+  line-height: 1.8;
+}
+
+/* Personalized guidance banner */
+.explore-page .explore-cta {
+  background: #17263c !important;
+  border-radius: 22px !important;
+  padding: 50px 28px !important;
+  text-align: center;
+}
+
+.explore-page .explore-cta a {
+  display: inline-block;
+  background: #368f8b !important;
+  color: white !important;
+  text-decoration: none;
+  border-radius: 11px !important;
+  padding: 15px 25px !important;
+  font-weight: 700;
+}
+
+body:has(.explore-page) .site-footer {
+  padding: 30px 6%;
+  color: #66717d;
+  background: #e9e7df;
+}
+
+/* Smaller screens */
+@media (max-width: 850px) {
+  .explore-page .career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(.explore-page) .navbar {
+    justify-content: center !important;
+  }
+
+  .explore-page {
+    padding: 18px 14px 55px !important;
+  }
+
+  .explore-page .explore-intro {
+    padding: 38px 20px 65px !important;
+  }
+
+  .explore-page .career-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .explore-page .career-search {
+    top: 125px;
+  }
+}
+
+/* ==========================================
+   CareerPath AI — Modern Academic Login
+   ========================================== */
+
+body:has(.login-layout) {
+    margin: 0;
+    min-height: 100vh;
+    background: #f3f0e9 !important;
+    color: #17263c;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+.auth-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 6% !important;
+    background: #17263c !important;
+    color: #ffffff !important;
+}
+
+.auth-header a {
+    color: #e9f0ef !important;
+    text-decoration: none !important;
+    font-weight: 600;
+}
+
+.auth-header .brand {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 800;
+}
+
+.auth-header .back-link {
+    font-size: 14px;
+}
+
+/* Two-column page layout */
+.login-layout {
+    width: min(1180px, calc(100% - 48px)) !important;
+    min-height: 70vh;
+    margin: 0 auto !important;
+    padding: 65px 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center !important;
+    gap: 80px !important;
+}
+
+/* Left side */
+.login-intro h1 {
+    font-size: clamp(36px, 4.3vw, 58px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -1.7px;
+    color: #17263c !important;
+    margin-bottom: 25px !important;
+}
+
+.login-intro > p {
+    color: #586878 !important;
+    font-size: 17px !important;
+    line-height: 1.85 !important;
+}
+
+.login-intro .badge,
+.login-intro .eyebrow {
+    background: #e2eee9 !important;
+    color: #267b75 !important;
+}
+
+/* Right side login card */
+.login-card {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    padding: 46px 42px !important;
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 22px 55px rgba(23,38,60,.09) !important;
+}
+
+.login-card h2 {
+    color: #17263c !important;
+    font-size: 31px !important;
+    letter-spacing: -.7px;
+    margin: 0 0 12px !important;
+}
+
+.login-card p {
+    color: #637080;
+    line-height: 1.6;
+}
+
+/* Form layout: stack fields vertically */
+.login-card form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    width: 100% !important;
+    margin-top: 28px !important;
+}
+
+.login-card form > div,
+.login-card form .form-field,
+.login-card form .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+/* Labels */
+.login-card form label {
+    display: block !important;
+    width: 100%;
+    color: #25364a !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Large input fields */
+.login-card form input[type="email"],
+.login-card form input[type="password"],
+.login-card form input[type="text"] {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    padding: 14px 16px !important;
+    margin: 0 !important;
+    border: 1px solid #cfd7d3 !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    color: #17263c !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.login-card form input:focus {
+    border-color: #368f8b !important;
+    box-shadow: 0 0 0 4px rgba(54,143,139,.13) !important;
+}
+
+/* Sign-in button */
+.login-card form button,
+.login-card form input[type="submit"] {
+    box-sizing: border-box;
+    display: block !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    margin-top: 8px !important;
+    padding: 14px 20px !important;
+    border: none !important;
+    border-radius: 11px !important;
+    background: #2e827c !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.login-card form button:hover,
+.login-card form input[type="submit"]:hover {
+    background: #236d68 !important;
+    transform: translateY(-1px);
+}
+
+/* Links below login */
+.login-card a {
+    color: #267b75 !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-card a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    .login-layout {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+        padding: 36px 0 !important;
+    }
+
+    .login-intro h1 {
+        font-size: 38px !important;
+    }
+
+    .login-card {
+        max-width: 560px !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .login-card {
+        padding: 30px 23px !important;
+    }
+
+    .login-layout {
+        width: calc(100% - 30px) !important;
+    }
+
+    .auth-header {
+        padding: 18px 20px !important;
+    }
+}
+
+
+/* Keep the Back to home link clickable */
+.auth-header {
+    position: relative !important;
+    z-index: 1000 !important;
+}
+
+.auth-header .back-link {
+    position: relative !important;
+    z-index: 1001 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* ==========================================
+   CareerPath AI - Modern Academic Signup
+   ========================================== */
+
+/* Apply only to the registration page */
+html:has(link[href*="register.css"]) body {
+    background: #f3f0e9 !important;
+    color: #17263c !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navy header, matching login */
+html:has(link[href*="register.css"]) .auth-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #17263c !important;
+    padding: 22px 6% !important;
+    border-bottom: none !important;
+}
+
+html:has(link[href*="register.css"]) .auth-header .brand {
+    color: #ffffff !important;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+html:has(link[href*="register.css"]) .auth-header .brand-icon {
+    background: #368f8b !important;
+    color: white !important;
+}
+
+html:has(link[href*="register.css"]) .auth-header .back-link {
+    color: #e9f0ef !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Introduction and headings */
+html:has(link[href*="register.css"]) main h1 {
+    color: #17263c !important;
+    letter-spacing: -1.5px;
+}
+
+html:has(link[href*="register.css"]) main p {
+    line-height: 1.7;
+}
+
+html:has(link[href*="register.css"]) main .eyebrow,
+html:has(link[href*="register.css"]) main .badge {
+    color: #267b75 !important;
+    background: #e2eee9 !important;
+}
+
+/* Registration card */
+html:has(link[href*="register.css"]) main form {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Clear, modern form labels */
+html:has(link[href*="register.css"]) main form label {
+    color: #25364a !important;
+    font-weight: 650 !important;
+    font-size: 14px;
+}
+
+/* Inputs and study level selector */
+html:has(link[href*="register.css"]) main form input:not([type="checkbox"]),
+html:has(link[href*="register.css"]) main form select {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-height: 54px !important;
+    border: 1px solid #cfd7d3 !important;
+    border-radius: 11px !important;
+    padding: 13px 16px !important;
+    background: #ffffff !important;
+    color: #17263c !important;
+    font: inherit;
+    outline: none;
+}
+
+html:has(link[href*="register.css"]) main form input:focus,
+html:has(link[href*="register.css"]) main form select:focus {
+    border-color: #368f8b !important;
+    box-shadow: 0 0 0 4px rgba(54,143,139,.13) !important;
+}
+
+/* Teal Create Account button */
+html:has(link[href*="register.css"]) main form button[type="submit"],
+html:has(link[href*="register.css"]) main form input[type="submit"] {
+    width: 100% !important;
+    min-height: 54px !important;
+    background: #2e827c !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+html:has(link[href*="register.css"]) main form button[type="submit"]:hover {
+    background: #236d68 !important;
+}
+
+/* Links */
+html:has(link[href*="register.css"]) main a {
+    color: #267b75;
+    font-weight: 650;
+}
+
+/* More refined card appearance */
+html:has(link[href*="register.css"]) .register-card,
+html:has(link[href*="register.css"]) .signup-card {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 22px 55px rgba(23,38,60,.09) !important;
+}
+
