@@ -693,3 +693,309 @@
         transform: none;
     }
 }
+
+/* =============================================
+   CAREERPATH AI — MODERN ACADEMIC DASHBOARD
+   ============================================= */
+
+body:has(.dashboard-main) {
+    margin: 0;
+    background: #f3f0e9 !important;
+    color: #17263c !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* NAVIGATION */
+.dashboard-header {
+    background: #17263c !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 18px 6% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 22px rgba(23,38,60,.12);
+}
+
+.dashboard-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.dashboard-header .brand-icon {
+    background: #368f8b !important;
+    color: #ffffff !important;
+    border-radius: 11px;
+}
+
+.dashboard-header .dashboard-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.dashboard-header .dashboard-nav a {
+    color: #d9e5e5 !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-header .dashboard-nav a:hover,
+.dashboard-header .dashboard-nav a.active {
+    color: #7ad2c8 !important;
+}
+
+.dashboard-header .profile-link {
+    background: #368f8b !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 11px 20px !important;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* MAIN PAGE */
+.dashboard-main {
+    width: min(1200px, calc(100% - 48px)) !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 55px 0 80px !important;
+}
+
+/* WELCOME SECTION */
+.welcome-section {
+    background: #17263c !important;
+    color: white !important;
+    border-radius: 24px !important;
+    padding: 48px 42px !important;
+    margin-bottom: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 32px;
+    box-shadow: 0 15px 40px rgba(23,38,60,.1);
+}
+
+.welcome-section .eyebrow {
+    background: rgba(104,202,191,.15) !important;
+    color: #8cddd2 !important;
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome-section h1 {
+    color: #fffaf0 !important;
+    font-size: clamp(32px, 4vw, 48px) !important;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+    margin: 22px 0 14px !important;
+}
+
+.welcome-section p {
+    color: #d1dfdf !important;
+    font-size: 16px !important;
+    line-height: 1.8;
+    max-width: 660px;
+}
+
+.welcome-section .dashboard-button {
+    background: #368f8b !important;
+    color: white !important;
+    border-radius: 11px !important;
+    padding: 16px 24px !important;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* THREE OVERVIEW CARDS */
+.dashboard-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    margin-bottom: 28px !important;
+}
+
+.dashboard-stats .stat-card {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 19px !important;
+    padding: 28px !important;
+    box-shadow: 0 8px 28px rgba(23,38,60,.045);
+    min-width: 0;
+}
+
+.dashboard-stats .stat-label {
+    color: #658078 !important;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-stats .stat-card h2 {
+    color: #17263c !important;
+    font-size: 25px !important;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-stats .stat-card p {
+    color: #63727c !important;
+    line-height: 1.65;
+}
+
+.match-badge {
+    color: #267b75 !important;
+    background: #e3efeb !important;
+    border-radius: 30px;
+}
+
+.match-progress-track,
+.learning-progress-track {
+    background: #e7eae4 !important;
+    border-radius: 30px !important;
+}
+
+.match-progress-fill,
+.learning-progress-fill {
+    background: #368f8b !important;
+    border-radius: 30px !important;
+}
+
+/* SKILLS, GAPS AND ROADMAP */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 25px !important;
+}
+
+.dashboard-panel {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    box-shadow: 0 8px 28px rgba(23,38,60,.045);
+    min-width: 0;
+}
+
+.dashboard-grid .roadmap-panel {
+    grid-column: 1 / -1;
+}
+
+.panel-heading h2 {
+    color: #17263c !important;
+    font-size: 23px !important;
+}
+
+.panel-heading p {
+    color: #687780 !important;
+    line-height: 1.65;
+}
+
+.panel-icon {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+    border-radius: 12px !important;
+}
+
+/* INNER LEARNING CARDS */
+.dashboard-skill-list > *,
+.dashboard-skill-gaps > *,
+.roadmap-steps > * {
+    background: #f5f4ee !important;
+    border: 1px solid #e1dfd6 !important;
+    border-radius: 13px !important;
+    padding: 20px !important;
+    margin-bottom: 14px !important;
+}
+
+.dashboard-skill-list h3,
+.dashboard-skill-gaps h3,
+.roadmap-steps h3 {
+    color: #17263c !important;
+}
+
+.dashboard-skill-list p,
+.dashboard-skill-gaps p,
+.roadmap-steps p {
+    color: #66747c !important;
+    line-height: 1.7;
+}
+
+.roadmap-link,
+.empty-state a {
+    color: #267b75 !important;
+    font-weight: 700;
+}
+
+.dashboard-note {
+    color: #697781 !important;
+    line-height: 1.7;
+    margin-top: 28px;
+}
+
+/* FOOTER */
+body:has(.dashboard-main) .auth-footer {
+    background: #e9e7df !important;
+    color: #65717b !important;
+    padding: 25px 6% !important;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .welcome-section {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        justify-content: center !important;
+        padding: 20px !important;
+    }
+
+    .dashboard-main {
+        width: calc(100% - 28px) !important;
+        padding: 25px 0 55px !important;
+    }
+
+    .welcome-section {
+        padding: 35px 24px !important;
+    }
+
+    .welcome-section .dashboard-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dashboard-panel {
+        padding: 22px !important;
+    }
+}
+

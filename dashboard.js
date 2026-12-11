@@ -203,6 +203,55 @@ document.addEventListener("DOMContentLoaded", async () => {
             : "Choose a career and select your CV to get started.";
     }
 
+    // Load the latest CV from the authenticated user's database records.
+    try {
+        const cvResponse = await fetch(
+            "http://127.0.0.1:8002/cv/analyses",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (cvResponse.ok) {
+            const cvData = await cvResponse.json();
+            const latestCV = Array.isArray(cvData.analyses)
+                ? cvData.analyses[0]
+                : null;
+
+            if (latestCV) {
+                if (cvFileName) {
+                    cvFileName.textContent = latestCV.filename;
+                    cvFileName.title = latestCV.filename;
+                }
+
+                if (cvFileStatus) {
+                    const uploadDate = latestCV.created_at
+                        ? new Date(latestCV.created_at).toLocaleDateString()
+                        : "";
+
+                    cvFileStatus.textContent =
+                        "CV analyzed successfully" +
+                        (uploadDate ? " - " + uploadDate : "");
+                }
+            } else {
+                if (cvFileName) {
+                    cvFileName.textContent = "No CV uploaded yet";
+                    cvFileName.title = "";
+                }
+
+                if (cvFileStatus) {
+                    cvFileStatus.textContent =
+                        "Upload your CV to receive personalized career guidance.";
+                }
+            }
+        } else {
+            console.warn("CV history request failed:", cvResponse.status);
+        }
+    } catch (error) {
+        console.warn("Unable to load CV history:", error);
+    }
     const uploadButton = document.querySelector(
         ".welcome-section .dashboard-button"
     );
@@ -213,32 +262,131 @@ document.addEventListener("DOMContentLoaded", async () => {
             : "Start your career plan";
     }
 
-    // Keep the skill match honest until AI analysis exists.
-    if (skillMatchValue) {
-        skillMatchValue.textContent = "—";
-    }
-
-    if (skillMatchProgress) {
-        skillMatchProgress.style.width = "0%";
-    }
-
+    // REAL AI SKILL MATCH FOR THE SELECTED CAREER
     const matchTrack = document.querySelector(
         ".skill-match-card [role='progressbar']"
     );
+    const matchBadge = document.querySelector(
+        ".skill-match-card .match-badge"
+    );
 
-    if (matchTrack) {
-        matchTrack.setAttribute("aria-valuenow", "0");
-        matchTrack.setAttribute(
-            "aria-label",
-            "Skill match analysis is not available yet"
+    function showSkillMatch(value, message) {
+        const valid = Number.isFinite(value) &&
+            value >= 0 && value <= 100;
+
+        if (skillMatchValue) {
+            skillMatchValue.textContent = valid
+                ? `${value.toFixed(1)}%`
+                : "N/A";
+        }
+
+        if (skillMatchProgress) {
+            skillMatchProgress.style.width = valid
+                ? `${value}%`
+                : "0%";
+        }
+
+        if (matchTrack) {
+            matchTrack.setAttribute(
+                "aria-valuenow",
+                valid ? String(value) : "0"
+            );
+            matchTrack.setAttribute(
+                "aria-label",
+                valid
+                    ? `Skill match: ${value.toFixed(1)} percent`
+                    : "Skill match unavailable"
+            );
+        }
+
+        if (matchBadge) {
+            matchBadge.textContent = valid
+                ? "CV skill match"
+                : "Analysis unavailable";
+        }
+
+        if (skillMatchDescription) {
+            skillMatchDescription.textContent = message;
+        }
+    }
+
+    showSkillMatch(
+        NaN,
+        "Checking your selected career against your CV..."
+    );
+
+    let selectedAiCareer = null;
+
+    if (hasSelectedRole) {
+        try {
+            const aiResponse = await fetch(
+                "http://127.0.0.1:8002/careers/ai-recommendations",
+                {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (aiResponse.ok) {
+                const aiData = await aiResponse.json();
+
+                const recommendations = Array.isArray(
+                    aiData.recommendations
+                ) ? aiData.recommendations : [];
+
+                const selected = recommendations.find(item =>
+                    typeof item.career === "string" &&
+                    item.career.trim().toLowerCase() ===
+                    roleName.trim().toLowerCase()
+                );
+
+                if (selected) {
+                    selectedAiCareer = selected;
+                    const score = Number(
+                        selected.skill_match_percentage
+                    );
+
+                    showSkillMatch(
+                        score,
+                        "Percentage of required skills matched for " +
+                        selected.career + " based on your latest CV."
+                    );
+                } else {
+                    showSkillMatch(
+                        NaN,
+                        "Your selected career is not among the five " +
+                        "AI recommendations returned. No match " +
+                        "percentage is available here yet."
+                    );
+                }
+            } else {
+                showSkillMatch(
+                    NaN,
+                    aiResponse.status === 404
+                        ? "Upload a CV to calculate your skill match."
+                        : "Unable to retrieve AI recommendations."
+                );
+
+                console.warn(
+                    "AI recommendation request failed:",
+                    aiResponse.status
+                );
+            }
+        } catch (error) {
+            console.warn("AI recommendation error:", error);
+
+            showSkillMatch(
+                NaN,
+                "Unable to connect to the AI recommendation service."
+            );
+        }
+    } else {
+        showSkillMatch(
+            NaN,
+            "Choose a career to see your skill match."
         );
     }
-
-    if (skillMatchDescription) {
-        skillMatchDescription.textContent =
-            "No score is available yet. A real score requires CV processing and AI integration.";
-    }
-
     // ----------------------------------------
     // Career learning suggestions
     // These are templates, not AI findings.
@@ -523,6 +671,48 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const careerPlan = getCareerPlan(career);
 
+    // REAL AI SKILLS AND GAPS
+    if (selectedAiCareer) {
+        const matching = Array.isArray(selectedAiCareer.matching_skills)
+            ? selectedAiCareer.matching_skills
+            : [];
+
+        const missing = Array.isArray(selectedAiCareer.missing_skills)
+            ? selectedAiCareer.missing_skills
+            : [];
+
+        careerPlan.skills = matching.length
+            ? matching.map(skill => [
+                String(skill),
+                "This skill matches a requirement of your selected career."
+              ])
+            : [[
+                "No matching skills identified",
+                "The current CV comparison did not identify matching skills."
+              ]];
+
+        careerPlan.gaps = missing.length
+            ? missing.map(skill => [
+                String(skill),
+                "This skill was not identified in your CV and may be worth learning."
+              ])
+            : [[
+                "No missing skills identified",
+                "No missing skills were found in the current comparison. You can still continue learning."
+              ]];
+    }
+    else {
+        careerPlan.skills = [[
+            "Skill analysis unavailable",
+            "We could not retrieve matching skills for your selected career."
+        ]];
+
+        careerPlan.gaps = [[
+            "Skill-gap analysis unavailable",
+            "No skill-gap findings are available for your selected career yet."
+        ]];
+    }
+
     // Render suggestion cards using textContent for safe output.
     function renderCards(container, items, className, labelText) {
         if (!container) return;
@@ -540,7 +730,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             description.textContent = descriptionText;
 
             const label = document.createElement("span");
-            label.textContent = labelText;
+            label.textContent = container === dashboardSkills ? "CV skill analysis" : "Skill-gap analysis";
 
             card.append(heading, description, label);
             container.appendChild(card);

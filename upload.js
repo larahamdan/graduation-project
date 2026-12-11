@@ -5,6 +5,22 @@
 ======================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+
+    // Require login before accessing CV upload.
+    const accessToken = sessionStorage.getItem("careerpath_token");
+
+    if (!accessToken) {
+        sessionStorage.setItem(
+            "careerpath_redirect_after_login",
+            "upload.html"
+        );
+
+        window.location.replace("login.html");
+        return;
+    }
+
+    
     const careerForm = document.getElementById("careerForm");
     if (!careerForm) return;
 

@@ -1,0 +1,324 @@
+﻿/* CareerPath AI - Modern Academic AI Results */
+
+body:has(.results-container) {
+    margin: 0;
+    background: #f3f0e9 !important;
+    color: #17263c !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navigation */
+body:has(.results-container) .navbar {
+    background: #17263c !important;
+    border: none !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px max(24px, calc((100vw - 1200px)/2)) !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(23,38,60,.12);
+}
+
+body:has(.results-container) .navbar .logo {
+    color: #ffffff !important;
+    font-size: 23px !important;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body:has(.results-container) .navbar .logo span {
+    color: #79d4c9 !important;
+}
+
+body:has(.results-container) .results-nav-links {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+}
+
+body:has(.results-container) .results-nav-links a {
+    color: #e3eeeb !important;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+body:has(.results-container) .results-nav-links a:hover {
+    color: #79d4c9 !important;
+}
+
+/* Main container */
+.results-container {
+    max-width: 1200px !important;
+    width: calc(100% - 48px) !important;
+    margin: 0 auto !important;
+    padding: 45px 0 75px !important;
+}
+
+/* Introduction */
+.results-container .welcome {
+    text-align: center;
+    padding: 24px 20px 35px !important;
+}
+
+.results-container .welcome h1 {
+    color: #17263c !important;
+    font-size: clamp(34px, 4vw, 52px) !important;
+    letter-spacing: -1.3px;
+}
+
+.results-container .welcome p {
+    color: #63717a;
+    line-height: 1.75;
+}
+
+.results-container .eyebrow,
+.results-container .demo-tag {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+    border-radius: 30px !important;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Career recommendation banner */
+.results-container .career-card {
+    background: #17263c !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 22px !important;
+    padding: 35px !important;
+    box-shadow: 0 15px 35px rgba(23,38,60,.1);
+}
+
+.results-container .career-card h2,
+.results-container .career-card p {
+    color: #ffffff !important;
+}
+
+.results-container .career-card .card-label {
+    color: #8bd7cb !important;
+}
+
+.results-container .career-icon {
+    display: none !important;
+}
+
+/* Analysis notice */
+.results-container .analysis-notice {
+    background: #fffcf6 !important;
+    border: 1px solid #d7ded5 !important;
+    border-left: 4px solid #368f8b !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 22px rgba(23,38,60,.04);
+}
+
+.results-container .notice-icon {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+}
+
+/* Section headings */
+.results-container .section-heading h2,
+.results-container .skills-section h2,
+.results-container .roadmap-section h2 {
+    color: #17263c !important;
+}
+
+.results-container .section-description {
+    color: #62717a !important;
+}
+
+/* Detected skills */
+.results-container .skills-grid {
+    gap: 22px !important;
+}
+
+.results-container .skill-card {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 26px rgba(23,38,60,.045);
+}
+
+.results-container .skill-card h3 {
+    color: #17263c !important;
+}
+
+.results-container .skill-card p {
+    color: #63717a !important;
+}
+
+.results-container .skill-icon {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+    border-radius: 11px !important;
+}
+
+.results-container .skill-status {
+    color: #267b75 !important;
+}
+
+.results-container .progress-track {
+    background: #e3e7e0 !important;
+}
+
+.results-container .progress-fill {
+    background: #368f8b !important;
+}
+
+/* AI recommendation cards created by JavaScript */
+.results-container .skills-grid > article,
+.results-container #resultsRecommendations > *,
+.results-container #recommendationsContainer > *,
+.results-container .recommendation-card {
+    border-color: #dedbd2 !important;
+    border-radius: 18px !important;
+}
+
+/* Learning roadmap */
+.results-container .roadmap-item {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 17px !important;
+    box-shadow: 0 5px 20px rgba(23,38,60,.04);
+}
+
+.results-container .step-number {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+}
+
+.results-container .step-time,
+.results-container .task-tag {
+    color: #267b75 !important;
+}
+
+/* Final call to action */
+.results-container .bottom-cta {
+    background: #17263c !important;
+    background-image: none !important;
+    border-radius: 23px !important;
+    padding: 48px 28px !important;
+}
+
+.results-container .bottom-cta h2,
+.results-container .bottom-cta p {
+    color: #ffffff !important;
+}
+
+.results-container .bottom-cta .eyebrow {
+    color: #8bd7cb !important;
+    background: rgba(104,202,191,.15) !important;
+}
+
+.results-container .cta-button {
+    background: #368f8b !important;
+    color: white !important;
+    border-radius: 11px !important;
+}
+
+.results-container .secondary-button {
+    background: #fffcf6 !important;
+    color: #17263c !important;
+    border-radius: 11px !important;
+}
+
+/* Footer */
+body:has(.results-container) .site-footer {
+    background: #e9e7df !important;
+    color: #596b70 !important;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    .results-container {
+        width: calc(100% - 28px) !important;
+    }
+
+    .results-container .career-card {
+        padding: 28px 22px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.results-container) .navbar {
+        justify-content: center !important;
+        gap: 14px;
+    }
+
+    .results-container .bottom-cta {
+        padding: 35px 20px !important;
+    }
+}
+
+/* CareerPath AI - Career Choice */
+
+.career-choice-panel {
+    margin: 40px 0;
+    padding: 36px;
+    background: #fffcf6;
+    border: 1px solid #dedbd2;
+    border-radius: 20px;
+    box-shadow: 0 8px 26px rgba(23,38,60,.05);
+}
+
+.career-choice-panel h2 {
+    color: #17263c;
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.career-choice-panel p {
+    color: #586a70;
+    line-height: 1.7;
+}
+
+.career-choice-panel select {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    min-height: 54px;
+    margin: 23px 0 16px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5cf;
+    border-radius: 11px;
+    background: white;
+    color: #17263c;
+    font: inherit;
+}
+
+.career-choice-panel button {
+    min-height: 52px;
+    padding: 13px 24px;
+    background: #368f8b;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.career-choice-panel button:hover {
+    background: #26716c;
+}
+
+.career-choice-panel .career-choice-message {
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+    .career-choice-panel {
+        padding: 24px 20px;
+    }
+
+    .career-choice-panel button {
+        width: 100%;
+    }
+}

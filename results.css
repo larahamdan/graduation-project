@@ -798,3 +798,25 @@ footer p {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* AI Results - No CV empty state */
+.results-empty-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin-top: 18px;
+    padding: 13px 25px;
+    background: #368f8b;
+    color: #ffffff !important;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.results-empty-action:hover {
+    background: #26716c;
+}
+

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub | CareerPath AI</title>
+    <link rel="stylesheet" href="learn.css">
+    <script src="learn.js" defer></script>
+</head>
+<body>
+    <header class="learn-header">
+        <a class="learn-logo" href="index.html">CareerPath <span>AI</span></a>
+        <nav aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="explore.html">Explore Careers</a>
+            <a href="results.html">AI Results</a>
+            <a href="learn.html" aria-current="page">Learning Hub</a>
+        </nav>
+    </header>
+
+    <main class="learn-container">
+        <section class="learn-hero">
+            <span class="learn-eyebrow">LEARN AT YOUR OWN PACE</span>
+            <h1>Build your skills. Shape your future.</h1>
+            <p>
+                Explore practical courses, complete lessons, test your
+                knowledge, and track your learning progress.
+            </p>
+        </section>
+
+        <section id="courseLibrary" aria-labelledby="libraryTitle">
+            <div class="section-heading">
+                <span class="learn-eyebrow">YOUR LEARNING LIBRARY</span>
+                <h2 id="libraryTitle">Explore available courses</h2>
+                <p>Choose a skill to explore its lessons and checkpoints.</p>
+            </div>
+
+            <div id="learningMessage" role="status">
+                Loading courses...
+            </div>
+            <div id="courseGrid" class="course-grid"></div>
+        </section>
+
+        <section id="courseDetails" class="course-details" hidden>
+            <button type="button" id="backToCourses" class="back-button">
+                Back to all courses
+            </button>
+            <h2 id="selectedCourseTitle"></h2>
+            <p id="selectedCourseInfo"></p>
+            <div id="lessonList" class="lesson-list"></div>
+        </section>
+    </main>
+
+    <footer class="learn-footer">
+        CareerPath AI - Discover. Learn. Grow.
+    </footer>
+    <script src="learn-lesson.js" defer></script>
+<nav id="careerpath-learning-navigation"
+     aria-label="CareerPath AI navigation"
+     style="display:flex;flex-wrap:wrap;gap:12px;
+     justify-content:center;align-items:center;
+     padding:18px;background:#17263C;">
+
+  <a href="dashboard.html"
+     style="color:white;text-decoration:none;
+     padding:10px 14px;font-weight:600;">
+     Dashboard
+  </a>
+
+  <a href="results.html"
+     style="color:white;text-decoration:none;
+     padding:10px 14px;font-weight:600;">
+     AI Results
+  </a>
+
+  <a href="learn.html"
+     style="background:#368F8B;color:white;
+     text-decoration:none;border-radius:8px;
+     padding:10px 18px;font-weight:600;">
+     Learning Hub
+  </a>
+
+</nav>
+    <script src="learn-exam.js"></script>
+</body>
+</html>
+
+

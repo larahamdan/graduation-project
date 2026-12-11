@@ -261,6 +261,54 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     try {
+        // EMPTY STATE: Check whether this student has uploaded a CV.
+        const cvHistory = await apiGet("/cv/analyses");
+
+        if (
+            !Array.isArray(cvHistory.analyses) ||
+            cvHistory.analyses.length === 0
+        ) {
+            setStatus(
+                "Your career insights start here",
+                "Upload your CV to discover personalized career " +
+                "recommendations, skills, and learning opportunities."
+            );
+
+            if (careerTitle) {
+                careerTitle.textContent = "Your career journey starts here";
+            }
+
+            if (skillsContainer) {
+                skillsContainer.replaceChildren();
+            }
+
+            if (roadmapContainer) {
+                roadmapContainer.replaceChildren();
+            }
+
+            const skillsSection = document.querySelector(
+                ".skills-section"
+            );
+
+            const roadmapSection = document.querySelector(
+                ".roadmap-section"
+            );
+
+            if (skillsSection) skillsSection.style.display = "none";
+            if (roadmapSection) roadmapSection.style.display = "none";
+
+            const notice = document.querySelector(".analysis-notice");
+
+            if (notice) {
+                const link = document.createElement("a");
+                link.href = "upload.html";
+                link.className = "results-empty-action";
+                link.textContent = "Upload your CV";
+                notice.appendChild(link);
+            }
+
+            return;
+        }
         // Fetch real recommendations from the latest CV.
         const aiData = await apiGet(
             "/careers/ai-recommendations"

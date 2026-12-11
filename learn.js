@@ -1,0 +1,200 @@
+document.addEventListener("DOMContentLoaded", async () => {
+    const API = "http://127.0.0.1:8002";
+    const token = sessionStorage.getItem("careerpath_token");
+
+    if (!token) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const grid = document.getElementById("courseGrid");
+    const message = document.getElementById("learningMessage");
+    const library = document.getElementById("courseLibrary");
+    const details = document.getElementById("courseDetails");
+    const title = document.getElementById("selectedCourseTitle");
+    const info = document.getElementById("selectedCourseInfo");
+    const lessonList = document.getElementById("lessonList");
+
+    async function apiGet(path) {
+        const response = await fetch(API + path, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            sessionStorage.removeItem("careerpath_token");
+            window.location.replace("login.html");
+            throw new Error("Session expired");
+        }
+
+        if (!response.ok) {
+            throw new Error("Request failed: " + response.status);
+        }
+
+        return response.json();
+    }
+
+    const getSkill = (item) => typeof item === "string"
+        ? item
+        : item.skill || item.skill_name || item.name || item.title || "";
+
+    async function openCourse(skill) {
+        try {
+            message.textContent = "Loading course...";
+            const course = await apiGet(
+                "/learning/courses/" + encodeURIComponent(skill)
+            );
+
+            title.textContent = course.title || skill;
+            info.textContent =
+                `${course.completed_lessons || 0} of ` +
+                `${course.total_lessons || 0} lessons completed`;
+
+            lessonList.replaceChildren();
+
+            const sequence = Array.isArray(course.sequence)
+                ? course.sequence : [];
+
+            if (!sequence.length) {
+                lessonList.textContent =
+                    "No lessons are available in this course yet.";
+            }
+
+            let lessonOrdinal = 0;
+
+            sequence.forEach((item) => {
+                const row = document.createElement("article");
+                row.className = "lesson-item";
+
+                const heading = document.createElement("h3");
+                const description = document.createElement("p");
+
+                const checkpoint =
+                    item.type === "checkpoint" ||
+                    item.type === "exam";
+
+                heading.textContent = item.title ||
+                    (checkpoint ? "Checkpoint Exam" : "Lesson");
+
+                const locked = item.unlocked === false ||
+                    item.locked === true;
+
+                if (locked) row.classList.add("locked");
+
+                description.textContent = locked
+                    ? "Locked - complete the required lessons or checkpoint."
+                    : checkpoint
+                      ? "Knowledge checkpoint"
+                      : item.completed
+                        ? "Lesson completed"
+                        : "Lesson available";
+
+                row.append(heading, description);
+
+                if (!checkpoint) {
+                    lessonOrdinal += 1;
+
+                    const lessonNumber = Number(
+                        item.id || item.lesson_number || lessonOrdinal
+                    );
+
+                    if (!locked) {
+                        const openButton = document.createElement("button");
+                        openButton.type = "button";
+                        openButton.className = "lesson-open-button";
+                        openButton.textContent = "Open lesson";
+
+                        openButton.addEventListener("click", () => {
+                            window.dispatchEvent(
+                                new CustomEvent("careerpath:openlesson", {
+                                    detail: { skill, lessonNumber }
+                                })
+                            );
+                        });
+
+                        row.appendChild(openButton);
+                    }
+                }
+                if (item.type === "checkpoint" && !locked) {
+                    const examButton = document.createElement("button");
+                    examButton.type = "button";
+                    examButton.className = "lesson-open-button";
+                    examButton.textContent = item.passed
+                        ? "Retake checkpoint"
+                        : "Take checkpoint exam";
+
+                    examButton.addEventListener("click", () => {
+                        window.dispatchEvent(
+                            new CustomEvent("careerpath:opencheckpoint", {
+                                detail: {
+                                    skill,
+                                    checkpointNumber: Number(item.id)
+                                }
+                            })
+                        );
+                    });
+
+                    row.appendChild(examButton);
+                }
+                lessonList.appendChild(row);
+            });
+
+            library.hidden = true;
+            details.hidden = false;
+            message.textContent = "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (error) {
+            message.textContent =
+                "Could not load course details. " + error.message;
+        }
+    }
+
+    document.getElementById("backToCourses")
+        .addEventListener("click", () => {
+            details.hidden = true;
+            library.hidden = false;
+        });
+
+    try {
+        const data = await apiGet("/learning/courses");
+        const courses = Array.isArray(data.courses)
+            ? data.courses
+            : [];
+
+        grid.replaceChildren();
+        message.textContent = "";
+
+        if (!courses.length) {
+            message.textContent = "No courses available yet.";
+        }
+
+        courses.forEach((course) => {
+            const skill = getSkill(course);
+            if (!skill) return;
+
+            const card = document.createElement("article");
+            card.className = "course-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                typeof course === "object" && course.title
+                    ? course.title : skill;
+
+            const description = document.createElement("p");
+            description.textContent =
+                "Explore lessons, practice topics, and checkpoints.";
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Explore course";
+            button.addEventListener("click", () => openCourse(skill));
+
+            card.append(heading, description, button);
+            grid.appendChild(card);
+        });
+    } catch (error) {
+        message.textContent =
+            "Unable to load courses. Check your backend connection.";
+        console.error(error);
+    }
+});
+

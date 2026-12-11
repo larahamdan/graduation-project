@@ -251,3 +251,19 @@ def get_course_structure(skill_name):
     })
 
     return sequence
+
+
+# Add the first fully written Python lesson.
+from lesson_content_python import add_python_lesson_one
+add_python_lesson_one(COURSE_CONTENT)
+
+# Load Python Lesson 2 educational content.
+from lesson_content_python_2 import add_python_lesson_two
+add_python_lesson_two(COURSE_CONTENT)
+# Add educational content for Python Lessons 2-5.
+from lesson_content_python_remaining import add_remaining_python_lessons
+add_remaining_python_lessons(COURSE_CONTENT)
+
+# Load study materials for SQL, FastAPI, Git, Docker, and HTML.
+from lesson_content_all_skills import add_all_skill_lessons
+add_all_skill_lessons(COURSE_CONTENT)

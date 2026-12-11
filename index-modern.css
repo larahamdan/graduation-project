@@ -1,0 +1,307 @@
+﻿/* =========================================
+   HOMEPAGE MODERN ACADEMIC THEME
+   ========================================= */
+
+body {
+    background: #f4f7fc !important;
+    color: #183153 !important;
+}
+
+/* Top navigation */
+header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #dbe4ef !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03) !important;
+}
+
+.brand,
+.logo,
+header strong,
+header .brand strong {
+    color: #1d4a89 !important;
+}
+
+.nav-links a,
+header a:not(.btn):not(.btn-primary) {
+    color: #627284 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+.nav-links a:hover,
+header a:not(.btn):not(.btn-primary):hover {
+    color: #1b3f75 !important;
+}
+
+/* Primary button */
+.btn-primary,
+.btn.btn-primary,
+a.btn-primary {
+    background: #1d4a89 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 14px 24px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 25px rgba(29, 74, 137, 0.18) !important;
+}
+
+.btn-primary:hover,
+.btn.btn-primary:hover,
+a.btn-primary:hover {
+    background: #163b6c !important;
+}
+
+/* Secondary button */
+.btn:not(.btn-primary),
+a.btn:not(.btn-primary) {
+    background: #ffffff !important;
+    color: #1d4a89 !important;
+    border: 1px solid #d4deea !important;
+    border-radius: 14px !important;
+    padding: 14px 24px !important;
+    font-weight: 700 !important;
+}
+
+/* First hero section */
+main section:first-of-type {
+    background: #eef4fb !important;
+    padding-top: 90px !important;
+    padding-bottom: 110px !important;
+}
+
+main section:first-of-type .container {
+    max-width: 980px !important;
+    text-align: center !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #173b71 !important;
+    letter-spacing: -0.02em !important;
+}
+
+h1 {
+    font-size: clamp(46px, 5vw, 74px) !important;
+    line-height: 1.04 !important;
+    font-weight: 800 !important;
+    max-width: 900px !important;
+    margin: 0 auto 24px auto !important;
+}
+
+h2 {
+    font-size: clamp(30px, 3vw, 48px) !important;
+    font-weight: 800 !important;
+}
+
+p {
+    color: #667789 !important;
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+}
+
+/* Hero small badge */
+main section:first-of-type .container > p:first-child,
+main section:first-of-type .container > .eyebrow,
+main section:first-of-type .container > .badge {
+    display: inline-block !important;
+    background: #dfeaf8 !important;
+    color: #1d4a89 !important;
+    padding: 12px 22px !important;
+    border-radius: 999px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 28px !important;
+}
+
+/* Generic sections */
+section {
+    padding-top: 90px !important;
+    padding-bottom: 90px !important;
+}
+
+.container {
+    width: min(1180px, calc(100% - 48px)) !important;
+    margin: 0 auto !important;
+}
+
+/* Cards */
+.card,
+.feature-card,
+.step-card,
+.cta,
+.info-card,
+[class*="card"] {
+    background: #fffdf9 !important;
+    border: 1px solid #dbe5ef !important;
+    border-radius: 24px !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* CTA block */
+.cta {
+    background: #173053 !important;
+    color: #ffffff !important;
+    padding: 48px !important;
+    border-radius: 28px !important;
+}
+
+.cta h2,
+.cta h3,
+.cta p {
+    color: #ffffff !important;
+}
+
+.cta .btn,
+.cta .btn-primary {
+    background: #3d9e9a !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* Footer */
+footer {
+    background: #ffffff !important;
+    border-top: 1px solid #dbe4ef !important;
+    color: #738295 !important;
+    padding: 28px 0 !important;
+    text-align: center !important;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    h1 {
+        font-size: 44px !important;
+    }
+
+    p {
+        font-size: 18px !important;
+    }
+
+    main section:first-of-type {
+        padding-top: 70px !important;
+        padding-bottom: 80px !important;
+    }
+}
+
+/* =============================================
+   HOMEPAGE — MODERN ACADEMIC COLOR CORRECTION
+   ============================================= */
+
+html body {
+    background: #f3f0e9 !important;
+    color: #17263c !important;
+}
+
+/* Deep navy navigation */
+html body .navbar,
+html body header.navbar {
+    background: #17263c !important;
+    border-bottom: none !important;
+    box-shadow: 0 5px 22px rgba(23,38,60,.12) !important;
+}
+
+html body .navbar .logo,
+html body .navbar .brand {
+    color: #ffffff !important;
+}
+
+html body .navbar .logo span {
+    color: #79d4c9 !important;
+}
+
+html body .navbar .nav-links a:not(.btn) {
+    color: #e3eeeb !important;
+}
+
+html body .navbar .nav-links a:hover {
+    color: #79d4c9 !important;
+}
+
+/* Warm ivory hero instead of pale blue */
+html body main section:first-of-type,
+html body .hero {
+    background: #f3f0e9 !important;
+    background-image: none !important;
+}
+
+/* Navy headings */
+html body h1,
+html body h2,
+html body h3 {
+    color: #17263c !important;
+}
+
+/* Muted teal hero badge */
+html body .hero .eyebrow,
+html body .hero .badge,
+html body .hero .hero-badge {
+    background: #e0ede7 !important;
+    color: #267b75 !important;
+}
+
+/* Body text */
+html body main p {
+    color: #586a70 !important;
+}
+
+/* Teal primary buttons */
+html body a.btn-primary,
+html body .btn.btn-primary,
+html body button.btn-primary {
+    background: #368f8b !important;
+    color: #ffffff !important;
+    border-color: #368f8b !important;
+    box-shadow: 0 8px 20px rgba(54,143,139,.12) !important;
+}
+
+html body a.btn-primary:hover,
+html body button.btn-primary:hover {
+    background: #287771 !important;
+}
+
+/* Cream secondary buttons */
+html body a.btn:not(.btn-primary) {
+    background: #fffcf6 !important;
+    color: #17263c !important;
+    border: 1px solid #dedbd2 !important;
+}
+
+/* Consistent lower sections and feature cards */
+html body main section:not(:first-of-type) {
+    background: #f3f0e9 !important;
+}
+
+html body .feature-card,
+html body .step-card,
+html body .info-card {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    box-shadow: 0 8px 28px rgba(23,38,60,.045) !important;
+}
+
+/* Dark navy final call to action */
+html body .cta {
+    background: #17263c !important;
+    border-color: #17263c !important;
+}
+
+html body .cta h2,
+html body .cta h3,
+html body .cta p {
+    color: #ffffff !important;
+}
+
+html body .cta .btn {
+    background: #368f8b !important;
+    color: #ffffff !important;
+}
+
+/* Footer */
+html body footer {
+    background: #e9e7df !important;
+    border-top: 1px solid #dedbd2 !important;
+    color: #596b70 !important;
+}

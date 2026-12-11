@@ -1,0 +1,145 @@
+﻿/* CareerPath AI - Modern Academic Dashboard */
+
+body:has(.dashboard-main) {
+    margin: 0;
+    background: #f3f0e9 !important;
+    color: #17263c !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard-header {
+    background: #17263c !important;
+    border-bottom: none !important;
+    box-shadow: 0 5px 20px rgba(23,38,60,.12);
+}
+
+.dashboard-header .brand,
+.dashboard-header .brand strong {
+    color: #ffffff !important;
+}
+
+.dashboard-header .brand-icon {
+    background: #368f8b !important;
+    color: white !important;
+}
+
+.dashboard-header .dashboard-nav a {
+    color: #e1eae8 !important;
+}
+
+.dashboard-header .dashboard-nav a.active,
+.dashboard-header .dashboard-nav a:hover {
+    color: #79d4c9 !important;
+}
+
+.dashboard-header .profile-link {
+    background: #368f8b !important;
+    color: white !important;
+    border-color: #368f8b !important;
+    border-radius: 10px !important;
+}
+
+.dashboard-main {
+    max-width: 1200px;
+    padding-top: 44px !important;
+}
+
+.welcome-section {
+    background: #17263c !important;
+    color: white !important;
+    border-radius: 24px !important;
+    padding: 46px 42px !important;
+    margin-bottom: 30px !important;
+    box-shadow: 0 15px 35px rgba(23,38,60,.12);
+}
+
+.welcome-section h1 {
+    color: #fffcf6 !important;
+    font-size: clamp(32px, 4vw, 48px) !important;
+}
+
+.welcome-section p {
+    color: #d8e4e2 !important;
+}
+
+.welcome-section .eyebrow {
+    background: rgba(104,202,191,.16) !important;
+    color: #8bd7cb !important;
+}
+
+.welcome-section .dashboard-button {
+    background: #368f8b !important;
+    color: #ffffff !important;
+    border-radius: 11px !important;
+    padding: 16px 24px !important;
+}
+
+.dashboard-stats .stat-card,
+.dashboard-grid .dashboard-panel {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 28px rgba(23,38,60,.05) !important;
+}
+
+.dashboard-stats .stat-card {
+    padding: 28px !important;
+}
+
+.dashboard-grid .dashboard-panel {
+    padding: 30px !important;
+}
+
+.stat-card h2,
+.panel-heading h2 {
+    color: #17263c !important;
+}
+
+.stat-label,
+.stat-card p,
+.panel-heading p {
+    color: #667580 !important;
+}
+
+.dashboard-skill-list > *,
+.dashboard-skill-gaps > *,
+.roadmap-steps > * {
+    background: #f5f3ee !important;
+    border: 1px solid #e1dfd6 !important;
+    border-radius: 13px !important;
+}
+
+.match-badge,
+.dashboard-skill-list .skill-tag {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+}
+
+.match-progress-fill,
+.learning-progress-fill {
+    background: #368f8b !important;
+}
+
+.roadmap-link,
+.empty-state a {
+    color: #267b75 !important;
+}
+
+body:has(.dashboard-main) .auth-footer {
+    background: #e9e7df !important;
+    color: #65717b !important;
+    padding: 25px 6% !important;
+}
+
+@media (max-width: 850px) {
+    .welcome-section {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 32px 24px !important;
+    }
+
+    .dashboard-stats,
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

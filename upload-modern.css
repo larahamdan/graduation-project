@@ -1,0 +1,286 @@
+﻿/* CareerPath AI — Modern Academic CV Upload */
+
+body:has(.upload-page) {
+    margin: 0;
+    background: #f3f0e9 !important;
+    color: #17263c;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navigation */
+body:has(.upload-page) .navbar {
+    background: #17263c !important;
+    border: none !important;
+    box-shadow: 0 5px 22px rgba(23,38,60,.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+body:has(.upload-page) .nav-container {
+    width: min(1200px, calc(100% - 40px));
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 0;
+}
+
+body:has(.upload-page) .navbar .logo,
+body:has(.upload-page) .navbar .logo span {
+    color: #ffffff !important;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body:has(.upload-page) .navbar .logo span {
+    color: #7ad2c8 !important;
+}
+
+body:has(.upload-page) .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+body:has(.upload-page) .nav-links a {
+    color: #dfe9e7 !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+body:has(.upload-page) .nav-links a.active,
+body:has(.upload-page) .nav-links a:hover {
+    color: #7ad2c8 !important;
+}
+
+/* Main page */
+.upload-page {
+    max-width: 1200px !important;
+    width: calc(100% - 44px) !important;
+    margin: 0 auto !important;
+    padding: 40px 0 80px !important;
+}
+
+/* Introduction */
+.upload-page .page-header {
+    background: #17263c !important;
+    border-radius: 23px;
+    max-width: none !important;
+    margin-bottom: 28px;
+    padding: 42px 46px !important;
+    box-shadow: 0 14px 35px rgba(23,38,60,.1);
+}
+
+.upload-page .page-header .eyebrow {
+    display: inline-block;
+    background: rgba(104,202,191,.15) !important;
+    color: #8bd7cb !important;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.upload-page .page-header h1 {
+    color: #fffaf0 !important;
+    font-size: clamp(32px, 4vw, 47px) !important;
+    letter-spacing: -1.2px;
+    margin: 18px 0 12px;
+}
+
+.upload-page .page-header p {
+    color: #d8e4e2 !important;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 730px;
+}
+
+/* Columns */
+.upload-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+    gap: 24px !important;
+    align-items: start;
+}
+
+/* Main and sidebar cards */
+.upload-layout .card {
+    background: #fffcf6 !important;
+    border: 1px solid #dedbd2 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 28px rgba(23,38,60,.045);
+}
+
+.upload-card {
+    padding: 34px !important;
+}
+
+.upload-sidebar .card {
+    padding: 28px !important;
+}
+
+.step-heading h2,
+.upload-sidebar h2,
+.upload-sidebar h3 {
+    color: #17263c !important;
+}
+
+.step-heading p,
+.upload-sidebar p,
+.form-help,
+.privacy-note {
+    color: #657580 !important;
+    line-height: 1.7;
+}
+
+/* Step indicators */
+.step-number {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+    border-radius: 12px !important;
+    font-weight: 800;
+}
+
+/* CV drop area */
+.upload-area {
+    background: #f5f4ee !important;
+    border: 2px dashed #a7c8bd !important;
+    border-radius: 17px !important;
+    padding: 40px 24px !important;
+    transition: background .2s, border-color .2s;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    background: #eaf3ed !important;
+    border-color: #368f8b !important;
+}
+
+.upload-area:focus-within {
+    outline: 3px solid rgba(54,143,139,.25);
+    outline-offset: 3px;
+}
+
+.upload-title {
+    color: #17263c !important;
+    font-size: 17px;
+}
+
+.upload-description {
+    color: #647781 !important;
+}
+
+.upload-symbol {
+    font-size: 30px;
+}
+
+/* Browse button */
+.upload-browse {
+    background: #ffffff !important;
+    color: #267b75 !important;
+    border: 1px solid #b8d3cb !important;
+    border-radius: 10px !important;
+    padding: 12px 24px !important;
+    font-weight: 700;
+}
+
+/* Career dropdown */
+.upload-page .form-group label {
+    color: #17263c !important;
+    font-weight: 700;
+}
+
+.upload-page .form-control {
+    background: #ffffff !important;
+    color: #17263c !important;
+    border: 1px solid #cbd5cf !important;
+    border-radius: 11px !important;
+    padding: 14px 16px !important;
+    min-height: 55px;
+}
+
+.upload-page .form-control:focus {
+    outline: 3px solid rgba(54,143,139,.15);
+    border-color: #368f8b !important;
+}
+
+/* Analyze button */
+.upload-page #analyzeButton {
+    background: #2e827c !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 11px !important;
+    padding: 16px 24px !important;
+    font-weight: 700;
+    min-height: 54px;
+}
+
+.upload-page #analyzeButton:hover {
+    background: #236d68 !important;
+}
+
+/* Sidebar benefits */
+.benefit-icon {
+    background: #e3efeb !important;
+    color: #267b75 !important;
+}
+
+.upload-sidebar .reassurance-card {
+    background: #e7efea !important;
+    border-color: #d3e3d9 !important;
+}
+
+/* Status message */
+.upload-message:not([hidden]) {
+    background: #e3efeb !important;
+    color: #236d68 !important;
+    border-color: #b5d5ca !important;
+}
+
+/* Footer */
+body:has(.upload-page) .footer {
+    background: #e9e7df !important;
+    color: #65717b !important;
+}
+
+body:has(.upload-page) .footer .logo {
+    color: #17263c !important;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    .upload-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .upload-sidebar {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.upload-page) .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .upload-page {
+        width: calc(100% - 28px) !important;
+        padding-top: 20px !important;
+    }
+
+    .upload-page .page-header {
+        padding: 32px 23px !important;
+    }
+
+    .upload-card,
+    .upload-sidebar .card {
+        padding: 22px !important;
+    }
+}
