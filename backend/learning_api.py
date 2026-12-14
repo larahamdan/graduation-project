@@ -110,13 +110,22 @@ def course_details(
         elif item["type"] == "checkpoint":
             item["passed"] = item["id"] in passed
 
+        elif item["type"] == "final_exam":
+            item["passed"] = 2 in passed
+
     return {
         "skill": skill_name,
         "title": course["title"],
         "estimated_hours": course["estimated_hours"],
         "sequence": sequence,
         "completed_lessons": len(completed_numbers),
-        "total_lessons": len(course["lessons"])
+        "total_lessons": len(course["lessons"]),
+        "final_exam_passed": 2 in passed,
+        "course_completed": (
+            len(completed_numbers) == len(course["lessons"])
+            and all(cp["id"] in passed for cp in course["checkpoints"])
+            and 2 in passed
+        )
     }
 
 
@@ -219,6 +228,15 @@ def find_checkpoint(course, checkpoint_number):
     for checkpoint in course["checkpoints"]:
         if checkpoint["id"] == checkpoint_number:
             return checkpoint
+    if checkpoint_number == 2 and course.get("final_exam"):
+        final = course["final_exam"]
+        return {
+            "id": 2,
+            "title": final["title"],
+            "after_lesson": final["after_lesson"],
+            "passing_score": final["passing_score"]
+        }
+
     return None
 
 

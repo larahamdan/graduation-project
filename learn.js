@@ -49,6 +49,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 `${course.completed_lessons || 0} of ` +
                 `${course.total_lessons || 0} lessons completed`;
 
+            if (course.course_completed === true) {
+                info.textContent +=
+                    " | Course Completed - Final Exam Passed";
+            }
+
             lessonList.replaceChildren();
 
             const sequence = Array.isArray(course.sequence)
@@ -61,6 +66,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             let lessonOrdinal = 0;
 
+            const finalReady =
+                Number(course.completed_lessons) >= Number(course.total_lessons) &&
+                Number(course.total_lessons) > 0 &&
+                sequence.filter(x => x.type === "checkpoint")
+                    .every(x => x.passed === true);
+
             sequence.forEach((item) => {
                 const row = document.createElement("article");
                 row.className = "lesson-item";
@@ -70,13 +81,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 const checkpoint =
                     item.type === "checkpoint" ||
-                    item.type === "exam";
+                    item.type === "exam" ||
+                    item.type === "final_exam";
 
                 heading.textContent = item.title ||
                     (checkpoint ? "Checkpoint Exam" : "Lesson");
 
                 const locked = item.unlocked === false ||
-                    item.locked === true;
+                    item.locked === true ||
+                    (item.type === "final_exam" && !finalReady);
 
                 if (locked) row.classList.add("locked");
 
@@ -114,20 +127,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                         row.appendChild(openButton);
                     }
                 }
-                if (item.type === "checkpoint" && !locked) {
+                if ((item.type === "checkpoint" || item.type === "final_exam") && !locked) {
                     const examButton = document.createElement("button");
                     examButton.type = "button";
                     examButton.className = "lesson-open-button";
-                    examButton.textContent = item.passed
-                        ? "Retake checkpoint"
-                        : "Take checkpoint exam";
+                    examButton.textContent = item.type === "final_exam"
+                        ? (item.passed ? "Retake Final Exam" : "Take Final Exam")
+                        : item.passed
+                            ? "Retake checkpoint"
+                            : "Take checkpoint exam";
 
                     examButton.addEventListener("click", () => {
                         window.dispatchEvent(
                             new CustomEvent("careerpath:opencheckpoint", {
                                 detail: {
                                     skill,
-                                    checkpointNumber: Number(item.id)
+                                    checkpointNumber: item.type === "final_exam" ? 2 : Number(item.id),
+                                    isFinal: item.type === "final_exam"
                                 }
                             })
                         );
@@ -191,6 +207,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             card.append(heading, description, button);
             grid.appendChild(card);
         });
+
+        const requestedSkill =
+            new URLSearchParams(window.location.search).get("skill");
+
+        if (requestedSkill) {
+            await openCourse(requestedSkill);
+        }
     } catch (error) {
         message.textContent =
             "Unable to load courses. Check your backend connection.";

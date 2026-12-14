@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CareerPath AI</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #F3F0E9;
+            color: #17263C;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #17263C;
+            color: #FFFCF6;
+            padding: 23px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        header h2 { margin: 0; font-size: 23px; }
+
+        header a {
+            color: #FFFCF6;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 48px auto;
+            padding: 0 22px;
+        }
+
+        h1 { margin-bottom: 10px; }
+
+        .subtitle {
+            color: #586474;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: #FFFCF6;
+            border: 1px solid #DDD9D0;
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 20px rgba(23,38,60,.05);
+        }
+
+        .stat {
+            font-size: 42px;
+            font-weight: bold;
+            color: #368F8B;
+            margin-top: 12px;
+        }
+
+        button, .action-link {
+            background: #368F8B;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-size: 15px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .action-link:hover {
+            background: #287774;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 12px;
+            border-bottom: 1px solid #E7E3DB;
+        }
+
+        th {
+            color: #586474;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td { overflow-wrap: anywhere; }
+
+        .role {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 6px 12px;
+            background: #E5F3F1;
+            color: #286B68;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        #status {
+            margin: 16px 0;
+            line-height: 1.6;
+        }
+
+        #adminContent[hidden],
+        #loginLink[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            main { margin-top: 25px; }
+            .panel { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>CareerPath AI | Administration</h2>
+        <a href="index.html">Home</a>
+    </header>
+
+    <main>
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">
+            Private administration area for managing
+            registered CareerPath AI accounts.
+        </p>
+
+        <p id="status" role="status">
+            Verifying administrator access...
+        </p>
+
+        <a id="loginLink"
+           class="action-link"
+           href="login.html"
+           hidden>
+            Sign in
+        </a>
+
+        <div id="adminContent" hidden>
+            <section class="panel">
+                <h2>Registered users</h2>
+                <div class="stat" id="userCount">0</div>
+                <p id="adminWelcome"></p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>User Directory</h2>
+                    <button id="refreshUsers" type="button">
+                        Refresh list
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full name</th>
+                                <th>Email</th>
+                                <th>Registered</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <button id="signOut" type="button">
+                Sign out
+            </button>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

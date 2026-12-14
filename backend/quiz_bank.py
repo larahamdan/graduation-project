@@ -80,6 +80,169 @@ QUIZ_BANK = {
 }
 
 
+
+# Add checkpoint questions for the other skill courses.
+# Questions are generated from approved introductory course topics.
+from lesson_content_all_skills import COURSE_GUIDES
+import random
+
+
+def populate_other_course_quizzes(bank):
+    for skill, topics in COURSE_GUIDES.items():
+        if skill in bank:
+            continue
+
+        if len(topics) < 5:
+            continue
+
+        questions = []
+        titles = [topic[0] for topic in topics]
+
+        # Two questions for each of the first three lessons.
+        for index in range(3):
+            title, explanation, example, task = topics[index]
+
+            distractors = [
+                name for name in titles if name != title
+            ][:3]
+
+            options = [title] + distractors
+
+            rng = random.Random(
+                sum(ord(char) for char in skill) + index
+            )
+            rng.shuffle(options)
+
+            questions.append({
+                "id": len(questions) + 1,
+                "question": (
+                    "Which lesson topic best matches this "
+                    "description? " +
+                    explanation.split(". ")[0].strip() + "."
+                ),
+                "options": options,
+                "answer": options.index(title)
+            })
+
+            # Identify the topic associated with a practical task.
+            other_titles = [
+                name for name in titles if name != title
+            ][:3]
+
+            options = [title] + other_titles
+            rng.shuffle(options)
+
+            questions.append({
+                "id": len(questions) + 1,
+                "question": (
+                    "Which topic would help you complete "
+                    "this task? " + task
+                ),
+                "options": options,
+                "answer": options.index(title)
+            })
+
+        bank[skill] = {1: questions}
+
+
+populate_other_course_quizzes(QUIZ_BANK)
+
+
+
+# Final exams use assessment number 2.
+# Answer keys remain on the backend.
+def populate_final_exam_questions(bank):
+    import random
+    from lesson_content_all_skills import COURSE_GUIDES
+
+    # Specific final questions for Python.
+    bank["Python"][2] = [
+        {
+            "id": 1,
+            "question": "What does return do inside a Python function?",
+            "options": [
+                "Stops Python entirely",
+                "Sends a result back to the caller",
+                "Imports another module",
+                "Creates a loop"
+            ],
+            "answer": 1
+        },
+        {
+            "id": 2,
+            "question": "Which keyword handles an exception?",
+            "options": ["except", "print", "for", "class"],
+            "answer": 0
+        },
+        {
+            "id": 3,
+            "question": "Which collection stores key-value pairs?",
+            "options": ["tuple", "set", "dictionary", "list"],
+            "answer": 2
+        },
+        {
+            "id": 4,
+            "question": "What is the purpose of a Python module?",
+            "options": [
+                "To store reusable code",
+                "To delete variables",
+                "To replace all functions",
+                "To prevent imports"
+            ],
+            "answer": 0
+        },
+        {
+            "id": 5,
+            "question": "Which statement imports a module?",
+            "options": [
+                "include math",
+                "using math",
+                "load math",
+                "import math"
+            ],
+            "answer": 3
+        }
+    ]
+
+    for skill, topics in COURSE_GUIDES.items():
+        if skill == "Python" or len(topics) < 5:
+            continue
+
+        titles = [topic[0] for topic in topics]
+        questions = []
+
+        for index in (3, 4):
+            title, explanation, example, task = topics[index]
+
+            alternatives = [
+                other for other in titles if other != title
+            ][:3]
+
+            for number, prompt in enumerate((
+                "Which topic matches this description? "
+                + explanation.split(". ")[0].strip() + ".",
+                "Which topic would help with this task? "
+                + task
+            )):
+                options = [title] + alternatives
+                rng = random.Random(
+                    sum(map(ord, skill)) + index * 7 + number
+                )
+                rng.shuffle(options)
+
+                questions.append({
+                    "id": len(questions) + 1,
+                    "question": prompt,
+                    "options": options,
+                    "answer": options.index(title)
+                })
+
+        bank.setdefault(skill, {})[2] = questions
+
+
+populate_final_exam_questions(QUIZ_BANK)
+
+
 def get_quiz_questions(skill_name, checkpoint_number):
     """Return questions without exposing correct answers."""
 

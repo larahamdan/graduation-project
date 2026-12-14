@@ -47,7 +47,7 @@
     }
 
     window.addEventListener("careerpath:opencheckpoint", async event => {
-        const { skill, checkpointNumber } = event.detail;
+        const { skill, checkpointNumber, isFinal = false } = event.detail;
 
         const overlay = createElement("div");
         overlay.setAttribute("role", "dialog");
@@ -70,7 +70,7 @@
 
         const heading = createElement(
             "h2",
-            skill + " - Checkpoint Exam " + checkpointNumber,
+            skill + (isFinal ? " - Final Course Exam" : " - Checkpoint Exam " + checkpointNumber),
             panel
         );
 
@@ -191,15 +191,17 @@
                     if (passed) {
                         createElement(
                             "p",
-                            "Your result has been saved. The next " +
-                            "lessons should now be unlocked.",
+                            isFinal
+                                ? "Course Completed! Your final exam result has been saved."
+                                : "Your result has been saved. The next lessons should now be unlocked.",
                             panel
                         );
                     } else {
                         createElement(
                             "p",
-                            "Review the first three lessons before " +
-                            "trying again.",
+                            isFinal
+                                ? "Review Lessons 4 and 5 before trying again."
+                                : "Review the first three lessons before trying again.",
                             panel
                         );
                     }

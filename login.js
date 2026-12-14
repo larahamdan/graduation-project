@@ -85,12 +85,35 @@ document.addEventListener("DOMContentLoaded", () => {
             // Keep the token for this browser tab's session.
             sessionStorage.setItem("careerpath_token", data.access_token);
 
-            showMessage(
-                "Login successful! Opening your dashboard...",
-                "success"
+            // Determine account role using the protected backend.
+            const roleResponse = await fetch(
+                `${API_BASE_URL}/admin/me`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${data.access_token}`
+                    }
+                }
             );
 
-            window.location.href = "dashboard.html";
+            if (roleResponse.ok) {
+                showMessage(
+                    "Administrator login successful! Opening admin dashboard...",
+                    "success"
+                );
+                window.location.href = "admin.html";
+            } else if (roleResponse.status === 403) {
+                showMessage(
+                    "Login successful! Opening student dashboard...",
+                    "success"
+                );
+                window.location.href = "dashboard.html";
+            } else {
+                sessionStorage.removeItem("careerpath_token");
+
+                showMessage(
+                    "Login succeeded, but account permissions could not be verified. Please try again."
+                );
+            }
 
         } catch (error) {
             console.error("Login request failed:", error);

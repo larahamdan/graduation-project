@@ -193,6 +193,24 @@ document.addEventListener("DOMContentLoaded", async () => {
             check.textContent = String(index + 1);
 
             item.append(number, content, check);
+
+            if (typeof step.skill === "string" && step.skill.trim()) {
+                const learnLink = document.createElement("a");
+                learnLink.href =
+                    "learn.html?skill=" + encodeURIComponent(step.skill.trim());
+                learnLink.textContent = "Start Learning " + step.skill;
+                learnLink.className = "roadmap-learning-link";
+                learnLink.style.display = "inline-block";
+                learnLink.style.padding = "12px 18px";
+                learnLink.style.borderRadius = "10px";
+                learnLink.style.backgroundColor = "#368F8B";
+                learnLink.style.color = "#FFFFFF";
+                learnLink.style.fontWeight = "600";
+                learnLink.style.textDecoration = "none";
+                learnLink.style.marginTop = "12px";
+
+                item.appendChild(learnLink);
+            }
             roadmapContainer.appendChild(item);
         });
     }

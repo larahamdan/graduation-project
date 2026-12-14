@@ -19,6 +19,7 @@ from models import Student, CVAnalysis, User
 from hybrid_recommender import recommend_careers_hybrid
 
 from learning_api import router as learning_router
+from admin_api import router as admin_router
 
 
 
@@ -37,6 +38,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(cv_router)
 app.include_router(learning_router)
+app.include_router(admin_router)
 
 
 # Student information received from the frontend
