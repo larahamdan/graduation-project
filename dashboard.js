@@ -94,6 +94,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.log("Student profile loaded successfully.");
 
         } else if (response.status === 404) {
+            // No database profile exists yet.
+            // Keep the career selected during this login session.
+            // login.js clears previous account data when a new user logs in.
             console.log(
                 "No student profile yet. The student can create one later."
             );

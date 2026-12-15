@@ -206,6 +206,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             card.append(heading, description, button);
             grid.appendChild(card);
+
+            // Show the authenticated student's saved course completion.
+            apiGet(
+                "/learning/courses/" + encodeURIComponent(skill)
+            ).then(details => {
+                if (details.course_completed !== true) return;
+
+                card.style.border = "2px solid #368F8B";
+                card.style.backgroundColor = "#E5F3F1";
+
+                const completed = document.createElement("p");
+                completed.textContent = "Completed";
+                completed.style.color = "#287774";
+                completed.style.fontWeight = "700";
+                completed.style.margin = "8px 0";
+
+                heading.insertAdjacentElement("afterend", completed);
+
+                button.textContent = "Review course";
+                button.style.backgroundColor = "#287774";
+
+                const icon = document.createElement("span");
+                icon.textContent = "\u2713 ";
+                icon.setAttribute("aria-hidden", "true");
+                completed.prepend(icon);
+            }).catch(error => {
+                console.warn(
+                    "Could not load completion for " + skill,
+                    error
+                );
+            });
         });
 
         const requestedSkill =

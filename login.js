@@ -83,6 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // Keep the token for this browser tab's session.
+            // Prevent data from a previous student account being reused.
+            // This does not delete data saved in PostgreSQL.
+            sessionStorage.removeItem("careerPathStudent");
+
+            // Store the authenticated account's token.
             sessionStorage.setItem("careerpath_token", data.access_token);
 
             // Determine account role using the protected backend.

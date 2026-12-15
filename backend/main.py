@@ -196,13 +196,16 @@ def get_learning_roadmap(
         Student.user_id == current_user.id
     ).first()
 
-    if student is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Student profile not found. Please create a profile first."
-        )
+    # Applies to ALL authenticated students.
+    # Use existing preferences when available.
+    # Otherwise use 10 hours/week for roadmap estimation.
+    weekly_study_hours = (
+        student.weekly_study_hours
+        if student is not None
+        else 10
+    )
 
-    if student.weekly_study_hours <= 0:
+    if weekly_study_hours <= 0:
         raise HTTPException(
             status_code=400,
             detail="Weekly study hours must be greater than zero."
@@ -245,7 +248,7 @@ def get_learning_roadmap(
     # Build the roadmap using missing skills
     roadmap = generate_roadmap(
         selected_career["missing_skills"],
-        student.weekly_study_hours
+        weekly_study_hours
     )
 
     return {
